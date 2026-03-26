@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: common-env
+  namespace: system
+data:
+  RUN_MODE: development
+
+  DATABASE_URL: "DB_USER:REDACTED_PASSWORD@postgres:5432/system_db"
+
+  SECRET_KEY: "TopSecret"

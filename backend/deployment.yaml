@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      imagePullSecrets:
+        - name: gitlab-registry
+      containers:
+        - name: backend
+          image: example.com/team-40/backend:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: common-env
+          ports:
+            - containerPort: 8000
+# токен регистрая REDACTEDbW86MQp1Omd4czJsCw.01.120d1wytl

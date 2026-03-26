@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      imagePullSecrets:
+        - name: gitlab-registry
+      containers:
+        - name: frontend
+          image: example.com/team-40/frontend-app:latest # Замените на ваш образ
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: common-env
+          ports:
+            - containerPort: 80

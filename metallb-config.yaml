@@ -1,0 +1,17 @@
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: system-pool
+  namespace: metallb-system
+spec:
+  addresses:
+    - 89.169.189.218/32
+---
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata:
+  name: system-l2
+  namespace: metallb-system
+spec:
+  ipAddressPools:
+    - system-pool
